@@ -1,16 +1,19 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const line = "I'm out of office until my human returns; for emergencies, shake the treat bag and wait.";
+// One-line entry: a cat's out-of-office reply.
+const entryLine =
+  "I'm out of office until my human returns; for emergencies, shake the treat bag and wait.";
 
-function writeEntry(dir: string): void {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), line + "\n", "utf8");
+function saveEntry(directory: string): void {
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, "entry.txt"), entryLine + "\n", "utf8");
 }
 
 try {
-  writeEntry("/output");
+  saveEntry("/output");
 } catch {
-  writeEntry(join(process.cwd(), "output"));
+  saveEntry(join(process.cwd(), "output"));
 }
-console.log(line);
+
+console.log(entryLine);
